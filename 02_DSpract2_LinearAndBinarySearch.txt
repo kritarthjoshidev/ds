@@ -1,0 +1,54 @@
+# Name: Kritarth Joshi
+# Roll No: COSA56
+
+# Customer account IDs
+customer_ids = [105, 203, 307, 412, 518, 625, 734]
+
+# Linear Search
+def linear_search(ids, target):
+    for i in range(len(ids)):
+        if ids[i] == target:
+            return i
+    return -1
+
+# Binary Search
+def binary_search(ids, target):
+    left = 0
+    right = len(ids) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        if ids[mid] == target:
+            return mid
+        elif ids[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return -1
+
+# Input customer ID
+target = int(input("Enter customer account ID to search: "))
+
+# Linear Search
+result = linear_search(customer_ids, target)
+
+if result != -1:
+    print("Linear Search: Customer ID found at position", result)
+else:
+    print("Linear Search: Customer ID not found")
+
+# Binary Search
+result = binary_search(customer_ids, target)
+
+if result != -1:
+    print("Binary Search: Customer ID found at position", result)
+else:
+    print("Binary Search: Customer ID not found")
+
+
+# Output:
+# Enter customer account ID to search: 203
+# Linear Search: Customer ID found at position 1
+# Binary Search: Customer ID found at position 1

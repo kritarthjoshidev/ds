@@ -1,0 +1,73 @@
+# Name: Kritarth Joshi
+# Roll No: COSA56
+
+from collections import deque
+
+# Graph represented using an adjacency list for BFS
+adj_list = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'E'],
+    'D': ['B'],
+    'E': ['B', 'C']
+}
+
+# Graph represented using an adjacency matrix for DFS
+vertices = ['A', 'B', 'C', 'D', 'E']
+
+adj_matrix = [
+    [0, 1, 1, 0, 0],  # A
+    [1, 0, 0, 1, 1],  # B
+    [1, 0, 0, 0, 1],  # C
+    [0, 1, 0, 0, 0],  # D
+    [0, 1, 1, 0, 0]   # E
+]
+
+# BFS using adjacency list
+def BFS(start):
+    visited = set()
+    queue = deque([start])
+    visited.add(start)
+
+    print("BFS Traversal:", end=" ")
+
+    while queue:
+        node = queue.popleft()
+        print(node, end=" ")
+
+        for neighbour in adj_list[node]:
+            if neighbour not in visited:
+                visited.add(neighbour)
+                queue.append(neighbour)
+
+    print()
+
+# DFS using adjacency matrix
+def DFS(start):
+    visited = set()
+
+    def dfs_visit(node):
+        visited.add(node)
+        print(node, end=" ")
+
+        index = vertices.index(node)
+
+        for i in range(len(vertices)):
+            if adj_matrix[index][i] == 1:
+                neighbour = vertices[i]
+
+                if neighbour not in visited:
+                    dfs_visit(neighbour)
+
+    print("DFS Traversal:", end=" ")
+    dfs_visit(start)
+    print()
+
+# Main program
+BFS('A')
+DFS('A')
+
+
+# Output:
+# BFS Traversal: A B C D E
+# DFS Traversal: A B D E C

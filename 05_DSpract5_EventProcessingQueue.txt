@@ -1,0 +1,81 @@
+# Name: Kritarth Joshi
+# Roll No: COSA56
+
+from collections import deque
+
+class EventQueue:
+    def __init__(self):
+        self.queue = deque()
+
+    # Add a new event
+    def add_event(self, event):
+        self.queue.append(event)
+        print(f"Event '{event}' added to the queue.")
+
+    # Process the oldest event
+    def process_next_event(self):
+        if not self.queue:
+            print("No events to process.")
+            return
+        event = self.queue.popleft()
+        print(f"Processing event: {event}")
+
+    # Display all pending events
+    def display_pending_events(self):
+        if not self.queue:
+            print("No pending events.")
+            return
+        print("\nPending Events:")
+        for event in self.queue:
+            print("-", event)
+
+    # Cancel an event that has not been processed
+    def cancel_event(self, event):
+        if event in self.queue:
+            self.queue.remove(event)
+            print(f"Event '{event}' cancelled.")
+        else:
+            print(f"Event '{event}' not found or already processed.")
+
+
+# -----------------------
+# Main Program
+# -----------------------
+event_system = EventQueue()
+
+while True:
+    print("\n--- Event Processing System ---")
+    print("1. Add Event")
+    print("2. Process Next Event")
+    print("3. Display Pending Events")
+    print("4. Cancel Event")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        event = input("Enter event name: ")
+        event_system.add_event(event)
+    elif choice == "2":
+        event_system.process_next_event()
+    elif choice == "3":
+        event_system.display_pending_events()
+    elif choice == "4":
+        event = input("Enter event to cancel: ")
+        event_system.cancel_event(event)
+    elif choice == "5":
+        print("Exiting Event Processing System...")
+        break
+    else:
+        print("Invalid choice! Please try again.")
+
+
+# Output:
+# --- Event Processing System ---
+# 1. Add Event
+# 2. Process Next Event
+# 3. Display Pending Events
+# 4. Cancel Event
+# 5. Exit
+# Enter your choice: 5
+# Exiting Event Processing System...

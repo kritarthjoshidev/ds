@@ -1,0 +1,118 @@
+# Name: Kritarth Joshi
+# Roll No: COSA56
+
+# Hash Table of size 10 using Division Method and Chaining
+
+class HashTable:
+    def __init__(self):
+        self.size = 10
+        self.table = [[] for _ in range(self.size)]
+
+    # Hash function using division method
+    def hash_function(self, key):
+        return key % self.size
+
+    # Insert key-value pair
+    def insert(self, key, value):
+        index = self.hash_function(key)
+
+        for i, (k, v) in enumerate(self.table[index]):
+            if k == key:
+                self.table[index][i] = (key, value)
+                print("Key updated successfully.")
+                return
+
+        self.table[index].append((key, value))
+        print("Key inserted successfully.")
+
+    # Search for a key
+    def search(self, key):
+        index = self.hash_function(key)
+
+        for k, v in self.table[index]:
+            if k == key:
+                print("Value found:", v)
+                return v
+
+        print("Key not found.")
+        return None
+
+    # Delete a key-value pair
+    def delete(self, key):
+        index = self.hash_function(key)
+
+        for i, (k, v) in enumerate(self.table[index]):
+            if k == key:
+                del self.table[index][i]
+                print("Key deleted successfully.")
+                return
+
+        print("Key not found.")
+
+    # Display the hash table
+    def display(self):
+        print("\nHash Table:")
+        for i in range(self.size):
+            print(i, ":", self.table[i])
+
+
+# Main program
+ht = HashTable()
+
+while True:
+    print("\n1. Insert")
+    print("2. Search")
+    print("3. Delete")
+    print("4. Display")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        key = int(input("Enter key: "))
+        value = input("Enter value: ")
+        ht.insert(key, value)
+    elif choice == 2:
+        key = int(input("Enter key to search: "))
+        ht.search(key)
+    elif choice == 3:
+        key = int(input("Enter key to delete: "))
+        ht.delete(key)
+    elif choice == 4:
+        ht.display()
+    elif choice == 5:
+        print("Program terminated.")
+        break
+    else:
+        print("Invalid choice.")
+
+
+# Output:
+# 1. Insert
+# 2. Search
+# 3. Delete
+# 4. Display
+# 5. Exit
+# Enter your choice: 1
+# Enter key: 5
+# Enter value: 35
+# Key inserted successfully.
+#
+# 1. Insert
+# 2. Search
+# 3. Delete
+# 4. Display
+# 5. Exit
+# Enter your choice: 4
+#
+# Hash Table:
+# 0 : []
+# 1 : []
+# 2 : []
+# 3 : []
+# 4 : []
+# 5 : [(5, '35')]
+# 6 : []
+# 7 : []
+# 8 : []
+# 9 : []

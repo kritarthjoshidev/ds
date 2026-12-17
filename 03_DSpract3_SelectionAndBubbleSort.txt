@@ -1,0 +1,83 @@
+# Name: Kritarth Joshi
+# Roll No: COSA56
+
+def selection_sort(salaries):
+    arr = salaries.copy()
+    n = len(arr)
+
+    for i in range(n - 1):
+        min_index = i
+
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_index]:
+                min_index = j
+
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+
+    return arr
+
+
+def bubble_sort(salaries):
+    arr = salaries.copy()
+    n = len(arr)
+
+    for i in range(n - 1):
+        swapped = False
+
+        for j in range(n - 1 - i):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swapped = True
+
+        if not swapped:
+            break
+
+    return arr
+
+
+# Input employee salaries
+n = int(input("Enter the number of employees: "))
+
+salaries = []
+for i in range(n):
+    salary = float(input(f"Enter salary of employee {i + 1}: "))
+    salaries.append(salary)
+
+# Selection Sort
+selection_sorted = selection_sort(salaries)
+print("\nSalaries after Selection Sort:")
+print(selection_sorted)
+
+# Bubble Sort
+bubble_sorted = bubble_sort(salaries)
+print("\nSalaries after Bubble Sort:")
+print(bubble_sorted)
+
+# Display top five highest salaries
+top_five = bubble_sorted[-5:][::-1]
+
+print("\nTop Five Highest Salaries:")
+for salary in top_five:
+    print(f"{salary:.2f}")
+
+
+# Output:
+# Enter the number of employees: 5
+# Enter salary of employee 1: 45000
+# Enter salary of employee 2: 35000
+# Enter salary of employee 3: 25000
+# Enter salary of employee 4: 15000
+# Enter salary of employee 5: 10000
+#
+# Salaries after Selection Sort:
+# [10000.0, 15000.0, 25000.0, 35000.0, 45000.0]
+#
+# Salaries after Bubble Sort:
+# [10000.0, 15000.0, 25000.0, 35000.0, 45000.0]
+#
+# Top Five Highest Salaries:
+# 45000.00
+# 35000.00
+# 25000.00
+# 15000.00
+# 10000.00
